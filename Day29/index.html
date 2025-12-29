@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haute Parfumerie</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+   <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0f0f0f; color: #d4d4d8; scroll-behavior: smooth; overflow-x: hidden; }
+    .serif { font-family: 'Cormorant Garamond', serif; -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
+    .page { display: none; }
+    .page.active { display: block; animation: fadeIn 1.2s ease-out; }
+    
+    /* Restored: Dark, moody navigation glass */
+    .nav-glass { background: rgba(15, 15, 15, 0.85); backdrop-filter: blur(12px); }
+    
+    .gold-border { border-color: #a48a56; }
+    .gold-text { color: #a48a56; }
+
+    /* Restored: Soft, natural shadows for a cleaner look */
+    h1, h2, .gold-text {
+        text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+    #side-menu.translate-x-full {
+    pointer-events: none; /* Disables the menu layer when it's hidden */
+}
+
+#side-menu:not(.translate-x-full) {
+    pointer-events: auto; /* Enables clicks when menu is visible */
+}
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes scrollLine { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+    @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+
+    .animate-scroll-line { animation: scrollLine 2.5s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+    .animate-slow-zoom { animation: slowZoom 25s linear infinite alternate; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #a48a56; }
+</style>
+</head>
+<body>
+    <div id="global-bg" class="fixed inset-0 w-full h-full z-[-1] transition-all duration-1000">
+    <div class="absolute inset-0 bg-black/60 z-10"></div> 
+    
+    <img id="bg-image" src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=2000" 
+        class="w-full h-full object-cover animate-slow-zoom opacity-40" alt="Background">
+</div>
+    <div id="side-menu" class="fixed inset-0 bg-[#0f0f0f] z-[100] translate-x-full transition-transform duration-700 flex flex-col items-center justify-center space-y-8 text-4xl serif tracking-widest">
+        <button onclick="toggleMenu()" class="absolute top-10 right-10 text-sm font-sans gold-text tracking-[0.3em] z-[110]">CLOSE</button>
+        
+        <button onclick="navigateTo('home'); toggleMenu()" class="text-white hover:italic hover:gold-text transition-all cursor-pointer">HOME</button>
+        <button onclick="navigateTo('shop'); toggleMenu()" class="text-white hover:italic hover:gold-text transition-all cursor-pointer">COLLECTION</button>
+        <button onclick="navigateTo('atelier'); toggleMenu()" class="text-white hover:italic hover:gold-text transition-all cursor-pointer">ATELIER</button>
+</div>
+    <nav class="fixed top-0 w-full z-50 nav-glass border-b border-white/10 px-8 py-5 flex justify-between items-center">
+        <h1 onclick="navigateTo('home')" class="text-3xl serif italic tracking-tighter cursor-pointer text-white">Haute Parfumerie</h1>
+
+        <div class="hidden md:flex items-center gap-12 text-[10px] tracking-[0.4em] uppercase font-light">
+            <a href="#" onclick="navigateTo('home')" class="hover:gold-text transition">Home</a>
+            <a href="#" onclick="navigateTo('shop')" class="hover:gold-text transition">Collection</a>
+            <a href="#" onclick="navigateTo('atelier')" class="hover:gold-text transition">Atelier</a>
+        </div>
+
+       <div class="flex items-center gap-10">
+        <button onclick="openCheckout()" class="text-[10px] tracking-[0.3em] uppercase hover:gold-text transition">
+            Cart (<span id="cart-count">0</span>)
+        </button>
+    <button onclick="toggleMenu()" class="md:hidden text-2xl text-white focus:outline-none">☰</button>
+</div>
+    </nav>
+
+    <section id="home" class="page active h-screen relative flex items-center justify-center overflow-hidden">
+        <div class="relative z-10 flex flex-col items-center text-center px-6 max-w-5xl">
+            <span class="gold-text tracking-[0.6em] text-[15px] md:text-xs uppercase mb-8 opacity-90">A Sensory Revelation</span>
+            <h4 class="text-4xl md:text-[12rem] serif italic text-white leading-none mb-16">Solaire</h4>
+            <div class="flex flex-col items-center gap-8">
+                <div class="h-20 w-[1px] bg-gradient-to-b from-transparent via-[#a48a56] to-[#a48a56] opacity-50"></div>
+                <button onclick="navigateTo('shop')" class="group relative border gold-border px-16 py-5 overflow-hidden transition-all duration-700">
+                    <span class="relative z-10 gold-text group-hover:text-white uppercase text-[10px] tracking-[0.6em] font-light">Enter the Collection</span>
+                    <div class="absolute inset-0 bg-[#a48a56] translate-y-full group-hover:translate-y-0 transition-transform duration-700"></div>
+                </button>
+            </div>
+        </div>
+       <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 opacity-90">
+            <span class="text-[11px] gold-text tracking-[0.5em] uppercase font-bold drop-shadow-lg">Scroll</span>
+            <div class="w-[2px] h-14 bg-white/30 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1/2 bg-[#a48a56] animate-scroll-line"></div>
+           </div>
+     </div>
+    </section>
+
+    <section id="shop" class="page pt-32 pb-20 px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-20 border-b border-white/10 pb-10">
+            <h2 class="text-6xl serif italic text-white">The Collection</h2>
+            <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="Search by note: Oud, Rose..." 
+                   class="bg-transparent border-b border-white/20 py-2 outline-none focus:border-[#a48a56] w-full md:w-64 text-sm transition-all">
+        </div>
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16"></div>
+    </section>
+
+    <section id="atelier" class="page pt-32 pb-20 px-8 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+            <div>
+                <h2 class="text-5xl serif italic text-white mb-6">The Atelier</h2>
+                <p class="text-sm leading-relaxed text-zinc-400 mb-10 italic font-light">Location will be communicated soon, stay tuned. Our masters blend raw emotions into liquid art.</p>
+                <div class="space-y-4 text-sm italic gold-text">
+                    <p>Address will be added soon</p>
+                    <p>By Appointment Only</p>
+                </div>
+            </div>
+            <form class="space-y-6" onsubmit="event.preventDefault()">
+                <input type="text" placeholder="NAME" class="w-full bg-transparent border-b border-white/10 py-3 outline-none focus:border-[#a48a56] transition-all">
+                <input type="email" placeholder="EMAIL" class="w-full bg-transparent border-b border-white/10 py-3 outline-none focus:border-[#a48a56] transition-all">
+                <textarea placeholder="INQUIRY" rows="4" class="w-full bg-transparent border-b border-white/10 py-3 outline-none focus:border-[#a48a56] transition-all"></textarea>
+                <button class="gold-text text-[10px] tracking-[0.3em] uppercase border border-[#a48a56] px-8 py-3 hover:bg-[#a48a56] hover:text-white transition-all">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="checkout" class="page pt-32 pb-20 px-8 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20">
+            
+            <div class="space-y-16">
+                <div>
+                    <h3 class="text-2xl serif mb-6 text-white italic">International Selection</h3>
+                    <div class="relative w-full">
+                        <div class="flex items-center border-b border-white/20 pb-2">
+                            <span id="current-flag" class="mr-3 text-xl">🇺🇸</span>
+                            <input type="text" id="country-search" onkeyup="searchCountry(this.value)" placeholder="Search Country for Shipping..." 
+                                   class="bg-transparent outline-none text-xs tracking-widest uppercase w-full text-white">
+                        </div>
+                        <div id="country-results" class="absolute z-50 w-full bg-[#151515] border border-white/10 max-h-40 overflow-y-auto hidden"></div>
+                    </div>
+                    <p id="selected-country" class="mt-4 text-[10px] gold-text tracking-widest uppercase font-bold">Shipping to: United States (USD)</p>
+                </div>
+
+                <div>
+                    <h3 class="text-xl serif mb-6 text-white italic">Delivery Details</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-light">
+                        <input type="text" placeholder="STREET ADDRESS" class="md:col-span-2 bg-transparent border-b border-white/10 py-3 text-xs outline-none focus:border-[#a48a56]">
+                        <input type="text" placeholder="APARTMENT / SUITE" class="bg-transparent border-b border-white/10 py-3 text-xs outline-none focus:border-[#a48a56]">
+                        <input type="text" placeholder="CITY" class="bg-transparent border-b border-white/10 py-3 text-xs outline-none focus:border-[#a48a56]">
+                        <input type="text" placeholder="POSTAL CODE" class="bg-transparent border-b border-white/10 py-3 text-xs outline-none focus:border-[#a48a56]">
+                        <input type="tel" placeholder="PHONE NUMBER" class="bg-transparent border-b border-white/10 py-3 text-xs outline-none focus:border-[#a48a56]">
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl serif mb-6 text-white italic">Payment Method</h3>
+                    <form id="payment-form" class="space-y-6">
+                        <input type="text" placeholder="CARDHOLDER NAME" required class="w-full bg-transparent border-b border-white/10 py-3 text-xs outline-none focus:border-[#a48a56]">
+                        <input type="text" placeholder="CARD NUMBER" required class="w-full bg-transparent border-b border-white/10 py-3 text-xs outline-none focus:border-[#a48a56]">
+                        <div class="grid grid-cols-2 gap-6">
+                            <input type="text" placeholder="EXPIRY" class="bg-transparent border-b border-white/10 py-3 text-xs outline-none">
+                            <input type="text" placeholder="CVV" class="bg-transparent border-b border-white/10 py-3 text-xs outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-[#a48a56] text-white py-5 uppercase text-[10px] tracking-[0.4em] font-bold mt-10 hover:bg-[#8e7545] transition-all">Confirm Order</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="lg:sticky lg:top-32 h-fit bg-[#151515] p-10 border border-white/5 shadow-2xl">
+                <h3 class="text-xl serif italic mb-8 gold-text">Selection Summary</h3>
+                <div id="checkout-items" class="space-y-6 mb-10 overflow-y-auto max-h-80 pr-4"></div>
+                <div class="border-t border-white/10 pt-6 space-y-2">
+                    <div class="flex justify-between text-[10px] tracking-widest uppercase opacity-60 text-white font-light">
+                        <span>Shipping</span>
+                        <span>Complimentary</span>
+                    </div>
+                    <div class="flex justify-between text-xl serif italic text-white pt-4">
+                        <span>Total</span>
+                        <span id="checkout-total">$0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="payment-status" class="fixed inset-0 bg-[#0f0f0f] z-[200] hidden flex items-center justify-center text-center">
+        <div id="status-content">
+            <div class="w-16 h-16 border-2 border-white/10 border-t-[#a48a56] rounded-full animate-spin mx-auto mb-6"></div>
+            <p class="serif italic text-xl tracking-widest text-white">Awaiting Verification...</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-8 pb-16 mt-10 flex flex-col items-center gap-8">
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+            class="group flex flex-col items-center gap-3 opacity-60 hover:opacity-100 transition-all duration-500">
+        <span class="text-[11px] tracking-[0.5em] uppercase gold-text font-medium">Back to Top</span>
+        <div class="w-[1px] h-12 bg-[#a48a56] group-hover:h-16 transition-all duration-500"></div>
+    </button>
+    
+    <p class="text-[11px] tracking-[0.25em] text-zinc-400 uppercase max-w-xl text-center leading-relaxed opacity-80">
+        Prices are converted based on real-time market data. <br class="hidden md:block"> 
+        Final transaction amount may vary based on your bank's specific exchange fees.
+    </p>
+</div>
+
+
+    <footer class="mt-32 border-t border-white/5 bg-[#0a0a0a] pt-20 pb-10">
+    <div class="container mx-auto px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+            
+            <div class="col-span-1 md:col-span-1">
+                <h2 class="serif italic text-3xl text-white mb-6">Haute Parfumerie</h2>
+                <p class="text-[10px] tracking-[0.2em] leading-loose text-zinc-500 uppercase font-light">
+                    Crafting liquid emotions in the heart of Paris. A sensory journey through the nocturnal and the divine.
+                </p>
+            </div>
+
+            <div>
+                <h4 class="gold-text text-[10px] tracking-[0.4em] uppercase mb-8">The Maison</h4>
+                <ul class="space-y-4 text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-light">
+                    <li><a href="#" onclick="navigateTo('home')" class="hover:text-white transition">Home</a></li>
+                    <li><a href="#" onclick="navigateTo('shop')" class="hover:text-white transition">The Collection</a></li>
+                    <li><a href="#" onclick="navigateTo('atelier')" class="hover:text-white transition">The Atelier</a></li>
+                    <li><a href="#" class="hover:text-white transition">Our Heritage</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="gold-text text-[10px] tracking-[0.4em] uppercase mb-8">Connect</h4>
+                <ul class="space-y-4 text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-light">
+                    <li><a href="#" class="hover:text-white transition">Instagram</a></li>
+                    <li><a href="#" class="hover:text-white transition">Pinterest</a></li>
+                    <li><a href="#" class="hover:text-white transition">Vogue Archive</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="gold-text text-[10px] tracking-[0.4em] uppercase mb-8">Invitations</h4>
+                <p class="text-[10px] text-zinc-500 mb-6 uppercase tracking-widest">Join the inner circle for private releases.</p>
+                <div class="flex border-b border-white/20 pb-2">
+                    <input type="email" placeholder="EMAIL ADDRESS" class="bg-transparent w-full text-[10px] outline-none text-white tracking-widest">
+                    <button class="gold-text text-[10px] hover:text-white transition">JOIN</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-white/5 pt-10 flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="text-[9px] tracking-[0.3em] uppercase text-zinc-600">
+        &copy; 2025 Haute Parfumerie — Built by 𝕄𝕒𝕣𝕪𝕒𝕞~𝕊𝕙𝕖𝕦.
+    </div>
+    <div class="flex gap-8 text-[9px] tracking-[0.3em] uppercase text-zinc-600">
+        <a href="#" class="hover:text-white transition">Privacy</a>
+        <a href="#" class="hover:text-white transition">Terms</a>
+        <span class="gold-text animate-pulse">● Nigeria / Paris / Global</span>
+    </div>
+</div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
